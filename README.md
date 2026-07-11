@@ -2,7 +2,7 @@
 
 The public portfolio and project administration interface for Anthony Joshua T. Uy. It presents production work as evidence-led case studies while retaining a restrained ultraviolet space aesthetic.
 
-Backend repository: [anthony-uy-portfolio-backend](https://github.com/pixelDigitTony/anthony-uy-portfolio-backend)
+Backend repository: [portfolio-backend](https://github.com/pixelDigitTony/portfolio-backend)
 
 ## Features
 
@@ -54,7 +54,7 @@ npm run preview  # preview the production build
 
 ## Deployment
 
-1. Create the GitHub repository `anthony-uy-portfolio-frontend`.
+1. Use the GitHub repository `porfolio-frontend` (current remote name).
 2. Import it into a static host such as Vercel, Netlify, or Cloudflare Pages.
 3. Use `npm run build` as the build command and `dist` as the output directory.
 4. Set `VITE_API_URL` to the deployed backend origin, for example `https://api.example.com`.
