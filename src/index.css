@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void-black: #08090d;
+  --color-deep-space: #11131a;
+  --color-cosmic-slate: #1a1d27;
+  --color-orbit-line: #303442;
+  --color-event-horizon: #5d35b5;
+  --color-singularity: #3e246f;
+  --color-uv-nebula: #a875ff;
+  --color-stellar-cyan: #35d6e8;
+  --color-solar-flare: #ff855d;
+  --color-starlight: #f4f5f8;
+  --color-nebula-mist: #a4a8b5;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-void-black font-body text-starlight antialiased;
+  }
+
+  button,
+  a,
+  summary,
+  input,
+  textarea,
+  select {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-stellar-cyan;
+  }
+
+  ::selection {
+    @apply bg-event-horizon text-starlight;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .icon-button {
+    @apply flex h-10 w-10 items-center justify-center rounded-md border border-orbit-line text-starlight transition hover:border-stellar-cyan hover:text-stellar-cyan;
+  }
+
+  .admin-input {
+    @apply mt-1.5 w-full rounded-md border border-orbit-line bg-cosmic-slate px-3 py-2.5 text-sm text-starlight outline-none transition placeholder:text-nebula-mist/60 focus:border-stellar-cyan;
+  }
+
+  .admin-file {
+    @apply mt-1.5 block w-full text-sm text-nebula-mist file:mr-3 file:rounded-md file:border-0 file:bg-event-horizon file:px-3 file:py-2 file:text-sm file:text-starlight;
+  }
+}
+
+@layer utilities {
+  .section-container {
+    @apply mx-auto w-full max-w-6xl px-6 py-16 md:px-8 md:py-20;
+  }
+
+  .hero-vignette {
+    background:
+      linear-gradient(90deg, rgb(8 9 13 / 0.2), rgb(8 9 13 / 0.72) 82%),
+      linear-gradient(180deg, rgb(17 19 26 / 0.25), rgb(8 9 13 / 0.8));
+  }
+
+  .project-visual {
+    background-image:
+      linear-gradient(rgb(53 214 232 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(53 214 232 / 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
