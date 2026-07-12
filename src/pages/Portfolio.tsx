@@ -1,7 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
+import { motion } from 'motion/react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import ScrollProgress from '@/components/motion/ScrollProgress';
 import Hero from '@/components/sections/Hero';
 import CareerHighlights from '@/components/sections/CareerHighlights';
 import Skills from '@/components/sections/Skills';
@@ -73,7 +75,8 @@ export default function Portfolio() {
   const personalProjects = projects.filter((project) => project.category === 'personal');
 
   return (
-    <>
+    <motion.div>
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
@@ -107,6 +110,6 @@ export default function Portfolio() {
         <div className="border-t border-orbit-line bg-deep-space/35"><Contact /></div>
       </main>
       <Footer />
-    </>
+    </motion.div>
   );
 }

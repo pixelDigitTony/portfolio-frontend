@@ -28,6 +28,12 @@
     @apply bg-void-black font-body text-starlight antialiased;
   }
 
+  body,
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   button,
   a,
   summary,
@@ -48,7 +54,7 @@
 
 @layer components {
   .icon-button {
-    @apply flex h-10 w-10 items-center justify-center rounded-md border border-orbit-line text-starlight transition hover:border-stellar-cyan hover:text-stellar-cyan;
+    @apply flex h-10 w-10 items-center justify-center rounded-md border border-orbit-line text-starlight transition-colors hover:border-stellar-cyan hover:text-stellar-cyan;
   }
 
   .admin-input {
@@ -67,8 +73,8 @@
 
   .hero-vignette {
     background:
-      linear-gradient(90deg, rgb(8 9 13 / 0.2), rgb(8 9 13 / 0.72) 82%),
-      linear-gradient(180deg, rgb(17 19 26 / 0.25), rgb(8 9 13 / 0.8));
+      linear-gradient(90deg, rgb(8 9 13 / 0.2), rgb(8 9 13 / 0.55) 82%),
+      linear-gradient(180deg, rgb(17 19 26 / 0.2), rgb(8 9 13 / 0.72));
   }
 
   .project-visual {

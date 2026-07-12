@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { animate } from 'animejs';
+import { animate, inView } from 'motion';
 
 interface ScrollAnimationOptions {
   delay?: number;
@@ -24,27 +24,25 @@ export function useScrollAnimation<T extends HTMLElement>(
       return;
     }
 
-    el.style.opacity = '0';
     el.style.transform = `translateY(${y}px)`;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          animate(el, {
-            opacity: [0, 1],
-            translateY: [y, 0],
-            duration,
-            delay,
-            ease: 'outExpo',
-          });
-          observer.unobserve(el);
-        }
+    const stop = inView(
+      el,
+      () => {
+        animate(
+          el,
+          { transform: [`translateY(${y}px)`, 'translateY(0px)'] },
+          {
+            duration: duration / 1000,
+            delay: delay / 1000,
+            ease: [0.22, 1, 0.36, 1],
+          }
+        );
       },
-      { threshold }
+      { amount: threshold }
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    return stop;
   }, [delay, threshold, y, duration]);
 
   return ref;

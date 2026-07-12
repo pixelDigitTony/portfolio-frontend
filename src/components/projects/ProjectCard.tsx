@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react';
+import { motion } from 'motion/react';
 import ProjectVisual from './ProjectVisual';
 import type { Project } from '@/types';
 
@@ -15,7 +16,11 @@ const confidentialityLabels = {
 
 export default function ProjectCard({ project, highlighted = false }: ProjectCardProps) {
   return (
-    <article className={`overflow-hidden border border-orbit-line bg-deep-space/75 ${highlighted ? 'lg:grid lg:grid-cols-[0.9fr_1.1fr]' : ''}`}>
+    <motion.article
+      className={`overflow-hidden border border-orbit-line bg-deep-space/75 ${highlighted ? 'lg:grid lg:grid-cols-[0.9fr_1.1fr]' : ''}`}
+      whileHover={{ y: -5, borderColor: 'rgba(168, 117, 255, 0.62)' }}
+      transition={{ duration: 0.3 }}
+    >
       <ProjectVisual project={project} />
       <div className={highlighted ? 'p-6 md:p-8' : 'p-6'}>
         <div className="flex flex-wrap items-center gap-2">
@@ -91,20 +96,20 @@ export default function ProjectCard({ project, highlighted = false }: ProjectCar
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-stellar-cyan hover:underline">
+            <motion.a whileHover={{ x: 4 }} href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-stellar-cyan hover:underline">
               <Icon icon="mdi:open-in-new" aria-hidden="true" /> Live product
-            </a>
+            </motion.a>
           )}
           {project.githubUrl && (
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-uv-nebula hover:underline">
+            <motion.a whileHover={{ x: 4 }} href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-uv-nebula hover:underline">
               <Icon icon="mdi:github" aria-hidden="true" /> Source code
-            </a>
+            </motion.a>
           )}
           {!project.liveUrl && !project.githubUrl && (
             <span className="text-xs text-nebula-mist">Case study only · production access restricted</span>
           )}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

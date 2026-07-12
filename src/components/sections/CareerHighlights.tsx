@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react';
+import { motion } from 'motion/react';
 import { resume } from '@/data/resume';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
@@ -22,13 +23,17 @@ export default function CareerHighlights() {
         </div>
         <div className="divide-y divide-orbit-line border-y border-orbit-line">
           {resume.careerHighlights.map((item) => (
-            <div key={item.label} className="grid grid-cols-[7rem_1fr] gap-4 py-5">
+            <motion.div
+              key={item.label}
+              className="grid grid-cols-[7rem_1fr] gap-4 py-5"
+              whileHover={{ x: 8 }}
+            >
               <p className="font-display text-xl font-bold text-uv-nebula">{item.value}</p>
               <div>
                 <p className="font-semibold text-starlight">{item.label}</p>
                 <p className="mt-1 text-sm text-nebula-mist">{item.detail}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

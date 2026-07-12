@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react';
+import { motion } from 'motion/react';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { resume } from '@/data/resume';
@@ -19,7 +20,13 @@ export default function Skills() {
         <p className="mb-4 font-mono text-xs uppercase text-stellar-cyan">Core production stack</p>
         <ul className="flex flex-wrap gap-x-5 gap-y-3">
           {resume.skills.core.map((skill) => (
-            <li key={skill} className="font-display text-lg font-semibold text-starlight">{skill}</li>
+            <motion.li
+              key={skill}
+              className="font-display text-lg font-semibold text-starlight"
+              whileHover={{ y: -3, color: '#35d6e8' }}
+            >
+              {skill}
+            </motion.li>
           ))}
         </ul>
       </div>
@@ -36,7 +43,13 @@ export default function Skills() {
             </summary>
             <ul className="mt-4 flex flex-wrap gap-2 pl-8">
               {group.items.map((item) => (
-                <li key={item} className="rounded-sm border border-orbit-line px-2.5 py-1 font-mono text-xs text-nebula-mist">{item}</li>
+                <motion.li
+                  key={item}
+                  className="rounded-sm border border-orbit-line px-2.5 py-1 font-mono text-xs text-nebula-mist"
+                  whileHover={{ y: -2, borderColor: '#a875ff', color: '#f4f5f8' }}
+                >
+                  {item}
+                </motion.li>
               ))}
             </ul>
           </details>

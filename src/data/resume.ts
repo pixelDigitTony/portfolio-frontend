@@ -7,7 +7,7 @@ export const resume = {
   email: 'anthonyjosh_uy@outlook.com',
   linkedin: 'https://www.linkedin.com/in/averageanthonym/',
   github: 'https://github.com/pixelDigitTony',
-  resumeUrl: '/Anthony-Joshua-T-Uy-resume.pdf',
+  resumeUrl: '/Anthony-Joshua-T-Uy-resume-final.pdf',
   specialty: 'Multi-tenant SaaS, workflow automation, and enterprise systems',
   summary:
     "Senior Full Stack Developer with 4+ years of experience building business-critical products across Java/Spring Boot, Node.js, React, and PHP/Laravel. I translate operational needs into reliable software, collaborate directly with stakeholders, and own delivery from architecture through production iteration.",

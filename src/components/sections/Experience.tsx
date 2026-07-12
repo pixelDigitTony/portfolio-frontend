@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react';
+import { motion } from 'motion/react';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { resume } from '@/data/resume';
@@ -17,7 +18,11 @@ export default function Experience() {
 
       <div className="border-t border-orbit-line">
         {resume.experience.map((job) => (
-          <article key={job.company} className="grid gap-5 border-b border-orbit-line py-8 md:grid-cols-[14rem_1fr]">
+          <motion.article
+            key={job.company}
+            className="grid gap-5 border-b border-orbit-line py-8 md:grid-cols-[14rem_1fr]"
+            whileHover={{ x: 6, backgroundColor: 'rgba(26, 29, 39, 0.34)' }}
+          >
             <div>
               <p className="font-mono text-xs text-stellar-cyan">{job.period}</p>
               <p className="mt-2 text-sm text-nebula-mist">{job.location}</p>
@@ -40,7 +45,7 @@ export default function Experience() {
                 </details>
               )}
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
     </section>

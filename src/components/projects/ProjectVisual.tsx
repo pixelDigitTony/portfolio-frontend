@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react';
+import { motion } from 'motion/react';
 import type { Project } from '@/types';
 
 interface ProjectVisualProps {
@@ -9,11 +10,13 @@ export default function ProjectVisual({ project }: ProjectVisualProps) {
   if (project.imageUrl) {
     return (
       <div className="flex min-h-64 items-center justify-center overflow-hidden bg-void-black/60">
-        <img
+        <motion.img
           src={project.imageUrl}
           alt={`${project.title} project preview`}
           className="h-full min-h-64 w-full object-contain"
           loading="lazy"
+          whileHover={{ scale: 1.025 }}
+          transition={{ duration: 0.45 }}
         />
       </div>
     );

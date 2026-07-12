@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { resume } from '@/data/resume';
 
 const navLinks = [
@@ -41,23 +42,27 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header
+    <motion.header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
         scrolled
           ? 'border-orbit-line bg-void-black/90 backdrop-blur-md'
           : 'border-transparent bg-void-black/20'
       }`}
+      initial={{ y: -80 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.7 }}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-8">
-        <a href="#hero" className="font-display text-lg font-bold text-starlight" aria-label={`${resume.name}, home`}>
+        <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} href="#hero" className="font-display text-lg font-bold text-starlight" aria-label={`${resume.name}, home`}>
           AJ<span className="text-uv-nebula">.</span>Uy
-        </a>
+        </motion.a>
 
         <ul className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a
+              <motion.a
                 href={link.href}
+                whileHover={{ y: -2 }}
                 className={`border-b py-2 text-sm transition-colors ${
                   active === link.id
                     ? 'border-stellar-cyan text-starlight'
@@ -65,34 +70,43 @@ export default function Navbar() {
                 }`}
               >
                 {link.label}
-              </a>
+              </motion.a>
             </li>
           ))}
           <li>
-            <a
+            <motion.a
               href={resume.resumeUrl}
               download
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.96 }}
               className="inline-flex items-center gap-2 rounded-md bg-uv-nebula px-3 py-2 text-xs font-semibold text-void-black transition hover:bg-stellar-cyan"
             >
               <Icon icon="mdi:download" aria-hidden="true" />
               Resume
-            </a>
+            </motion.a>
           </li>
         </ul>
 
-        <button
+        <motion.button
           type="button"
           className="flex h-10 w-10 items-center justify-center rounded-md border border-orbit-line text-starlight md:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={open}
+          whileTap={{ scale: 0.9 }}
         >
           <Icon icon={open ? 'mdi:close' : 'mdi:menu'} className="text-xl" />
-        </button>
+        </motion.button>
       </nav>
 
-      {open && (
-        <div className="border-t border-orbit-line bg-deep-space px-6 py-4 md:hidden">
+      <AnimatePresence>
+        {open && (
+        <motion.div
+          className="overflow-hidden border-t border-orbit-line bg-deep-space px-6 py-4 md:hidden"
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          exit={{ opacity: 0, height: 0 }}
+        >
           <ul className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -116,8 +130,9 @@ export default function Navbar() {
               </a>
             </li>
           </ul>
-        </div>
-      )}
-    </header>
+        </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }
