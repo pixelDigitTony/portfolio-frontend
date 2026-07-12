@@ -8,12 +8,14 @@ interface ProjectVisualProps {
 export default function ProjectVisual({ project }: ProjectVisualProps) {
   if (project.imageUrl) {
     return (
-      <img
-        src={project.imageUrl}
-        alt={`${project.title} project preview`}
-        className="h-full min-h-64 w-full object-cover"
-        loading="lazy"
-      />
+      <div className="flex min-h-64 items-center justify-center overflow-hidden bg-void-black/60">
+        <img
+          src={project.imageUrl}
+          alt={`${project.title} project preview`}
+          className="h-full min-h-64 w-full object-contain"
+          loading="lazy"
+        />
+      </div>
     );
   }
 
