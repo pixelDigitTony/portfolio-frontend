@@ -11,6 +11,14 @@ const api = axios.create({
   withCredentials: true,
 });
 
+const adminTokenStorageKey = 'portfolio_admin_token';
+
+api.interceptors.request.use((config) => {
+  const token = getAdminToken();
+  if (token) config.headers.set('Authorization', `Bearer ${token}`);
+  return config;
+});
+
 export async function fetchProjects(): Promise<Project[]> {
   const { data } = await api.get<ApiResponse<Project[]>>('/projects');
   return data.data;
@@ -31,11 +39,24 @@ export async function checkAdminSession(): Promise<boolean> {
 }
 
 export async function loginAdmin(password: string): Promise<void> {
-  await api.post('/auth/login', { password });
+  const { data } = await api.post<
+    ApiResponse<{ authenticated: boolean; token: string }>
+  >('/auth/login', { password });
+  sessionStorage.setItem(adminTokenStorageKey, data.data.token);
 }
 
 export async function logoutAdmin(): Promise<void> {
-  await api.post('/auth/logout');
+  try {
+    await api.post('/auth/logout');
+  } finally {
+    sessionStorage.removeItem(adminTokenStorageKey);
+  }
+}
+
+function getAdminToken() {
+  return typeof sessionStorage === 'undefined'
+    ? null
+    : sessionStorage.getItem(adminTokenStorageKey);
 }
 
 export async function createProject(project: ProjectPayload): Promise<Project> {
