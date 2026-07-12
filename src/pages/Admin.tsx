@@ -236,8 +236,8 @@ export default function Admin() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-6xl gap-8 px-6 py-8 lg:grid-cols-[1.2fr_0.8fr]">
-        <form onSubmit={handleSubmit} className="border border-orbit-line bg-deep-space p-6">
+      <main className="mx-auto grid max-w-6xl gap-8 px-6 py-8 lg:grid-cols-2">
+        <form onSubmit={handleSubmit} className="min-w-0 border border-orbit-line bg-deep-space p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-lg font-semibold">{editingId ? 'Edit project' : 'New project'}</h2>
             <button type="button" onClick={() => setPreviewing((value) => !value)} className="inline-flex items-center gap-2 rounded-md border border-orbit-line px-3 py-2 text-sm text-stellar-cyan">
@@ -285,7 +285,7 @@ export default function Admin() {
           {previewing && <div className="mt-8 border-t border-orbit-line pt-8"><ProjectCard project={previewProject} highlighted /></div>}
         </form>
 
-        <section>
+        <section className="min-w-0">
           <div className="mb-4 flex items-end justify-between">
             <div><p className="font-mono text-xs uppercase text-stellar-cyan">Publishing queue</p><h2 className="mt-1 font-display text-lg font-semibold">Projects ({projects.length})</h2></div>
             <span className="text-xs text-nebula-mist">Drag or use arrows</span>
