@@ -12,7 +12,7 @@ export default function Experience() {
       <SectionHeading
         label="Flight log"
         title="Experience"
-        subtitle="A progression from maintaining operational systems to owning multi-tenant product architecture and delivery."
+        subtitle="Four-plus years improving production reliability, performance, and delivery across multi-tenant SaaS, banking infrastructure, POS, and ERP systems."
         icon="mdi:timeline-clock-outline"
       />
 
@@ -40,8 +40,15 @@ export default function Experience() {
               </ul>
               {job.highlights.length > 3 && (
                 <details className="mt-4 text-sm">
-                  <summary className="cursor-pointer text-stellar-cyan">Additional contribution</summary>
-                  <p className="mt-3 max-w-3xl leading-relaxed text-nebula-mist">{job.highlights[3]}</p>
+                  <summary className="cursor-pointer text-stellar-cyan">More measured outcomes</summary>
+                  <ul className="mt-3 space-y-3">
+                    {job.highlights.slice(3).map((item) => (
+                      <li key={item} className="flex max-w-3xl gap-3 leading-relaxed text-nebula-mist">
+                        <Icon icon="mdi:arrow-right" className="mt-0.5 shrink-0 text-uv-nebula" aria-hidden="true" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </details>
               )}
             </div>
