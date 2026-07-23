@@ -19,8 +19,8 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-export async function fetchProjects(): Promise<Project[]> {
-  const { data } = await api.get<ApiResponse<Project[]>>('/projects');
+export async function fetchProjects(signal?: AbortSignal): Promise<Project[]> {
+  const { data } = await api.get<ApiResponse<Project[]>>('/projects', { signal });
   return data.data;
 }
 
