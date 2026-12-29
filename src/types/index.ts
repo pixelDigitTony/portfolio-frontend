@@ -26,3 +26,18 @@ export interface ApiResponse<T> {
   data: T;
   error?: string;
 }
+
+export interface PriceOffer {
+  id: string;
+  name: string;
+  scope: string;
+  usdCents: number;
+  basis: 'hourly' | 'fixed' | 'starting' | 'monthly';
+  order: number;
+}
+
+export interface RateCard {
+  currency: 'USD';
+  exchange: { phpPerUsd: string; effectiveDate: string; source: string; sourceUrl: string };
+  offers: PriceOffer[];
+}

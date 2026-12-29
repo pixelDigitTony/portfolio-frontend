@@ -7,17 +7,17 @@ Backend repository: [portfolio-backend](https://github.com/pixelDigitTony/portfo
 ## Features
 
 - Responsive single-page portfolio with stable section deep links
-- Featured work case studies and a manual personal-project carousel
+- Ten Orbit sections with natural scrolling, section navigation, keyboard focus and replay
 - Resume-derived experience, expertise, education, and contact content
 - Authenticated project administration with drafts, publishing, preview, ordering, and image uploads
-- Three.js hero with reduced-motion, data-saving, and background-tab safeguards
+- Continuous Blender playback with mouse or hold-and-drag lensing, a scroll-controlled payroll dial and reduced motion
 - API recovery state, SEO metadata, structured data, social preview, and SPA host rewrites
 
 ## Stack
 
 - React 18 and TypeScript
-- Vite 5 and Tailwind CSS 4
-- Three.js, Anime.js, and Iconify
+- Vite and Tailwind CSS 4
+- Motion, Web Animations, and Iconify
 - Axios with credentialed API requests
 
 ## Local Development
@@ -43,6 +43,10 @@ VITE_API_URL=http://localhost:5000
 
 `VITE_API_URL` should be the backend origin. The client appends `/api` automatically unless the value already ends with `/api`.
 
+Set `VITE_PAYROLL_PROJECT_ID` if the published payroll case has a custom title. The client otherwise recognizes the seeded title. The rate card uses `GET /api/pricing` and includes a dated display fallback.
+
+The production build renders the public summaries and saved rates into `dist/index.html` for visitors without JavaScript. React replaces this snapshot with independently loaded project and pricing records. The opening and payroll assets live under `public/orbit`. Serve the MP4 files with byte-range support and preserve the font licenses.
+
 ## Commands
 
 ```bash
@@ -67,7 +71,7 @@ npm run preview  # preview the production build
 ```text
 src/
   api/          API client and project operations
-  components/   Portfolio sections, project views, layout, and Three.js scene
+  components/   Orbit sections, navigation, playback, project views and layout
   data/         Resume-derived content
   hooks/        Motion and viewport behavior
   pages/        Public portfolio and admin interface

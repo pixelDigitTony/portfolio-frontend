@@ -1,0 +1,51 @@
+{
+  "currency": "USD",
+  "exchange": {
+    "phpPerUsd": "64.109",
+    "effectiveDate": "2026-12-04",
+    "source": "Bangko Sentral ng Pilipinas",
+    "sourceUrl": "https://www.bsp.gov.ph/Statistics/sdds/sdds.aspx"
+  },
+  "offers": [
+    {
+      "id": "consulting",
+      "name": "Hourly consulting",
+      "scope": "Architecture advice, production troubleshooting, or an advisory call.",
+      "usdCents": 6500,
+      "basis": "hourly",
+      "order": 1
+    },
+    {
+      "id": "review",
+      "name": "Workflow review",
+      "scope": "One bottleneck, a walkthrough, findings, a prioritized fix plan, and a readout.",
+      "usdCents": 65000,
+      "basis": "fixed",
+      "order": 2
+    },
+    {
+      "id": "sprint",
+      "name": "Feature sprint",
+      "scope": "One workflow in an existing app with UI, API, acceptance tests, and handoff.",
+      "usdCents": 260000,
+      "basis": "starting",
+      "order": 3
+    },
+    {
+      "id": "mvp",
+      "name": "Internal-tool MVP",
+      "scope": "One team and one workflow with sign-in, up to two roles, a dashboard, staging deployment, and handoff.",
+      "usdCents": 780000,
+      "basis": "starting",
+      "order": 4
+    },
+    {
+      "id": "support",
+      "name": "Monthly support",
+      "scope": "Up to 20 scheduled hours of fixes and improvements, plus a monthly summary.",
+      "usdCents": 130000,
+      "basis": "monthly",
+      "order": 5
+    }
+  ]
+}

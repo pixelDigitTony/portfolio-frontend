@@ -267,6 +267,7 @@ export default function Admin() {
             <Field label="Category"><select value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value as Project['category'], featured: event.target.value === 'personal' ? false : form.featured })} className="admin-input"><option value="work">Work</option><option value="personal">Personal</option></select></Field>
             <Field label="Visibility"><select value={form.status} onChange={(event) => setForm({ ...form, status: event.target.value as Project['status'] })} className="admin-input"><option value="draft">Draft</option><option value="published">Published</option></select></Field>
             <Field label="Confidentiality"><select value={form.confidentiality} onChange={(event) => setForm({ ...form, confidentiality: event.target.value as Project['confidentiality'] })} className="admin-input"><option value="public">Public</option><option value="redacted">Redacted</option><option value="private">Private</option></select></Field>
+            {form.confidentiality !== 'public' && <p className="text-sm text-nebula-mist md:col-span-2">Publish only approved, anonymized copy and architecture. Public case studies for private systems omit images, live links, and source links.</p>}
             <Field label="Display order"><input type="number" min="0" value={form.order} onChange={(event) => setForm({ ...form, order: Number(event.target.value) })} className="admin-input" /></Field>
           </div>
 
