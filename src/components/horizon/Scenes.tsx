@@ -54,7 +54,7 @@ export function Highlights() {
       <div className="eh-shell eh-section">
         <h2 id="impact-heading" className="eh-heading">Application load time</h2>
         <div className="eh-impact">
-          <div {...cue('rise', 640, 1050)}><p className="eh-90">90%</p><p className="eh-lede">Shorter measured load time</p></div>
+          <div {...cue('rise', 640, 1050)}><p className="eh-90">90%</p><p className="eh-lede">Shorter load time via lazy loading, caching, and request deduplication</p></div>
           <dl className="eh-traces">
             <div><dt>Before</dt><dd>4.0 s</dd><div className="eh-track" aria-hidden="true"><span {...cue('line', 120, 480)} /></div></div>
             <div><dt>After</dt><dd>0.4 s</dd><div className="eh-track eh-track-after" aria-hidden="true">
@@ -97,7 +97,7 @@ export function Payroll({ detail, children }: { detail?: string; children?: Reac
       </div>
       <div className="eh-payroll-result">
         <p className="eh-result" {...cue('outcome', 760, 1160)}>~½ day</p>
-        <p className="eh-payroll-copy" {...cue('rise', 940, 1220)}>Payroll and timekeeping for <strong>10,000–12,000 employees.</strong> I owned the entry and review workflows.</p>
+        <p className="eh-payroll-copy" {...cue('rise', 940, 1220)}>Payroll and timekeeping for <strong>10,000–12,000 employee records</strong> via batched breaklists, bulk scheduling, and automated reconciliation.</p>
         {detail && <a href={'#' + detail} className="eh-button eh-cyan" {...cue('wipe', 1110, 1350)}>Read case study <span aria-hidden="true">↘</span></a>}
       </div>
       {children}
@@ -180,7 +180,7 @@ export function Services({ card, unavailable, retry }: { card: RateCard; unavail
         <div className="eh-path eh-employment">
           <div className="eh-arc-motion" {...cue('lens', 120, 720)} aria-hidden="true"><span /><span /><span /><span /></div>
           <h3 {...cue('rise', 250, 800)}>Full-time</h3>
-          <p {...cue('rise', 400, 880)}>Senior product engineering roles for teams building and improving business-critical systems.</p>
+          <p {...cue('rise', 400, 880)}>I’m open to full-stack roles building and improving business software.</p>
           <a className="eh-button eh-pink" href={roleMail} {...cue('wipe', 540, 930)}>Discuss a role <span aria-hidden="true">↗</span></a>
         </div>
         <div className="eh-path eh-freelance">

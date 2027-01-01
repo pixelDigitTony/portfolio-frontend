@@ -3,6 +3,7 @@ import { resume } from '@/data/resume';
 const links = [
   ['Work', 'payroll-case'],
   ['Experience', 'experience'],
+  ['Personal projects', 'personal-projects'],
   ['Services', 'services'],
   ['Contact', 'contact'],
 ];
@@ -13,7 +14,7 @@ const chapters = [
   ['work-projects', 'Selected work'],
   ['experience', 'Experience'],
   ['skills', 'Expertise'],
-  ['personal-projects', 'Independent project'],
+  ['personal-projects', 'Personal projects'],
   ['services', 'Services'],
   ['pricing', 'Packages'],
   ['contact', 'Contact'],

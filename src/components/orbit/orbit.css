@@ -192,6 +192,7 @@ html:is(.orbit-page, :has(.orbit-static)),
 }
 :where(.orbit) #links a {
   position: relative;
+  white-space: nowrap;
 }
 :where(.orbit) #links a[aria-current]:after {
   content: '';
@@ -1026,6 +1027,58 @@ html:is(.orbit-page, :has(.orbit-static)),
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+:where(.orbit) .demos {
+  margin-block: clamp(32px, 5svh, 64px);
+  align-items: stretch;
+}
+:where(.orbit) .demos article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+:where(.orbit) .demos .demo-art {
+  width: 124px;
+  height: auto;
+  margin: 0 0 22px -12px;
+}
+:where(.orbit) .demos article > p {
+  margin-block: 16px;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+:where(.orbit) .demo-actions {
+  width: 100%;
+  margin-top: auto;
+}
+:where(.orbit) .demo-actions > a {
+  float: left;
+  margin-right: 24px;
+  border-bottom: 1px solid currentColor;
+}
+:where(.orbit) #personal-projects .demo-actions details {
+  margin-top: 0;
+}
+:where(.orbit) #personal-projects .demo-actions summary {
+  gap: 10px;
+  white-space: nowrap;
+}
+:where(.orbit) .demos:has(details[open]) {
+  align-items: start;
+}
+:where(.orbit) .demo-actions .body {
+  clear: both;
+  max-width: none;
+}
+:where(.orbit) .cms {
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(32px, 5svh, 64px);
+}
 :where(.orbit) .proof {
   width: min(95%, 490px);
   background: var(--ink);
@@ -1294,9 +1347,10 @@ html:is(.orbit-page, :has(.orbit-static)),
     --side: 4.75vw;
     --head: 68px;
   }
+  :where(.orbit) header .bar,
   :where(.orbit) .tools,
   :where(.orbit) #links {
-    gap: 18px;
+    gap: 16px;
   }
   :where(.orbit) .split,
   :where(.orbit) .stack,
@@ -1657,11 +1711,12 @@ html:is(.orbit-page, :has(.orbit-static)),
     margin-top: 8px;
     font-size: 0.93rem;
   }
-  :where(.orbit) #personal-projects h2 br {
-    display: none;
+  :where(.orbit) #personal-projects h2 {
+    font-size: clamp(2.15rem, 11vw, 4.25rem);
   }
-  :where(.orbit) #personal-projects h2 br:after {
-    content: ' ';
+  :where(.orbit) .demos .demo-art {
+    width: 96px;
+    margin-bottom: 16px;
   }
   :where(.orbit) .paths {
     grid-template-columns: 1fr;

@@ -59,6 +59,7 @@ function mount(root: HTMLElement, navigate: (hash: string) => void) {
     links = get('#links'),
     pick = get('#pick'),
     chapters = get('#chapters');
+  const navLinks = Array.from(links.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
   const replay = get<HTMLButtonElement>('#replay'),
     prev = get<HTMLButtonElement>('#prev'),
     next = get<HTMLButtonElement>('#next'),
@@ -118,9 +119,9 @@ function mount(root: HTMLElement, navigate: (hash: string) => void) {
     root
       .querySelectorAll('.progress i')
       .forEach((tick, n) => (tick.className = n < i ? 'read' : n === i ? 'here' : ''));
-    const group =
-      i < 2 ? '' : i < 4 ? '#payroll-case' : i < 7 ? '#experience' : i < 9 ? '#services' : '#contact';
-    links.querySelectorAll('a').forEach((a) => mark(a, !!group && a.hash === group));
+    // Each header link covers its section and the chapters up to the next link.
+    const group = sections.slice(0, i + 1).reverse().find((s) => navLinks.some((a) => a.hash === '#' + s.id));
+    navLinks.forEach((a) => mark(a, a.hash === '#' + group?.id));
     prev.disabled = i === 0;
     next.disabled = i === sections.length - 1;
   }

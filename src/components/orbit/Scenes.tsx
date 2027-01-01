@@ -32,7 +32,7 @@ export function Introduction() {
           </h1>
           <p className="role">{resume.title}</p>
           <p className="lede">
-            I build the software teams use to run payroll, manage sales and deploy services.
+            I build the software teams use to run payroll, timekeeping, CRM workflows, and cloud deployments.
           </p>
           <div className="actions">
             <a className="btn" href="#payroll-case">
@@ -141,7 +141,7 @@ export function Results() {
           </div>
         </div>
         <p className="result">
-          <b>90% shorter</b> application load time.
+          <b>90% shorter</b> application load time via lazy loading, session caching, and request deduplication.
         </p>
         <dl className="metrics">
           <div>
@@ -308,7 +308,7 @@ export function Services() {
         <div className="paths">
           <div>
             <h3>Full-time</h3>
-            <p>I’m open to senior engineering roles building and improving business software.</p>
+            <p>I’m open to full-stack roles building and improving business software.</p>
             <a className="btn" href={roleMail}>
               Discuss a role{' '}
               <svg aria-hidden="true" className="ne">

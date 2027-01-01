@@ -19,7 +19,7 @@ export default function Contact() {
       <SectionHeading
         label="Open channel"
         title="Let’s Build Something Useful"
-        subtitle="Available for senior full-stack roles, product engineering work, and consulting engagements."
+        subtitle="Available for full-stack roles, product engineering work, and consulting engagements."
         icon="mdi:satellite-uplink"
       />
       <div className="grid gap-x-8 border-y border-orbit-line sm:grid-cols-2">

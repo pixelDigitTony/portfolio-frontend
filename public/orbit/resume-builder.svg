@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 88" fill="#eee7ff" stroke="#7035cc">
+  <g transform="skewX(8)">
+    <rect id="page" x="19" y="21" width="54" height="60" rx="4"/>
+    <use href="#page" x="6" y="-2"/>
+    <use href="#page" x="12" y="-4"/>
+    <use href="#page" x="18" y="-6"/>
+    <use href="#page" x="24" y="-8"/>
+    <use href="#page" x="30" y="-10"/>
+    <use href="#page" x="36" y="-12"/>
+    <use href="#page" x="42" y="-14"/>
+  </g>
+  <path d="M73 22h18m-17 9h32m-31 8h32m-31 8h22" stroke="#090713" stroke-width="2"/>
+</svg>

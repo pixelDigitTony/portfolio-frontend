@@ -1,4 +1,5 @@
 import type { Project } from '@/types';
+import { personalDemos } from '@/data/personalDemos';
 import { getPayrollProject, projectFragment, projectsInfo } from '../horizon/data';
 import type { Catalog } from './useCatalog';
 
@@ -27,10 +28,10 @@ function ProjectImage({ url, title }: { url: string; title: string }) {
   );
 }
 
-function CaseContent({ project }: { project: Project }) {
+function CaseContent({ project, demo }: { project: Project; demo?: (typeof personalDemos)[number] }) {
   const publicMedia = project.confidentiality !== 'private';
-  const image = publicMedia ? httpUrl(project.imageUrl) : undefined;
-  const live = publicMedia ? httpUrl(project.liveUrl) : undefined;
+  const image = publicMedia ? demo?.preview ?? httpUrl(project.imageUrl) : undefined;
+  const live = publicMedia && !demo ? httpUrl(project.liveUrl) : undefined;
   const source = publicMedia ? httpUrl(project.githubUrl) : undefined;
 
   return (
@@ -203,8 +204,9 @@ export function Payroll({ catalog }: Props) {
             <em>half a day.</em>
           </h2>
           <p className="lede">
-            I redesigned time entry and review for HR teams serving <b>10,000–12,000 employees</b>. Payroll
-            and timekeeping went from three business days to about half a day.
+            I replaced per-employee query loops with batched breaklist generation, bulk shift scheduling, and
+            automated reconciliation for HR teams managing <b>10,000–12,000 employee records</b> — cutting
+            payroll and timekeeping from three business days to about half a day.
           </p>
           <ProjectStatus catalog={catalog} empty={!payroll}>
             No payroll case study is published.
@@ -279,25 +281,64 @@ export function Work({ catalog }: Props) {
     </section>
   );
 }
+
 export function Independent({ catalog }: Props) {
   const projects = catalog.data.filter((p) => p.category === 'personal');
   const cms = projects.find((p) => p.title === 'Developer Portfolio and Project CMS');
-  const extra = projects.filter((p) => p !== cms);
+  // The CMS can use a different case study title for the same live app.
+  const demos = personalDemos.map((demo) => ({
+    ...demo,
+    study: projects.find(
+      (p) =>
+        p.liveUrl?.replace(/\/$/, '') === demo.liveUrl.replace(/\/$/, '') ||
+        p.title === demo.title ||
+        p.title === demo.studyTitle,
+    ),
+  }));
+  const extra = projects.filter((p) => p !== cms && !demos.some((demo) => demo.study === p));
   return (
-    <section id="personal-projects" aria-labelledby="cms" data-title="Independent project" className="paper">
-      <div className="wrap split">
+    <section id="personal-projects" aria-labelledby="personal" data-title="Personal projects" className="paper">
+      <div className="wrap">
+        <h2 id="personal">
+          Personal projects<span>.</span>
+        </h2>
+        <div className="demos split">
+          {demos.map(({ study, ...demo }) => (
+            <article key={demo.id} id={'project-' + demo.id}>
+              <img className="demo-art" src={'/orbit/' + demo.id + '.svg'} width="140" height="88" alt="" />
+              <h3>{demo.title}</h3>
+              <p>{demo.description}</p>
+              <div className="demo-actions">
+                {study?.confidentiality !== 'private' && (
+                  <a className="text" href={httpUrl(study?.liveUrl) ?? demo.liveUrl}>
+                    {demo.action}
+                    <svg aria-hidden="true" className="ne">
+                      <use href="#arr" />
+                    </svg>
+                  </a>
+                )}
+                {study && (
+                  <details id={projectFragment(study)}>
+                    <summary>
+                      Case study <i className="plus" />
+                    </summary>
+                    <CaseContent project={study} demo={demo} />
+                  </details>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div className="wrap split cms">
         <div>
-          <p className="tag">Independent project</p>
-          <h2 id="cms">
-            Portfolio <br />
-            CMS<span>.</span>
-          </h2>
+          <h3 id="cms">Portfolio CMS</h3>
           <p className="lede">
             I built this portfolio and its editor. One project record goes from a private draft to a public
             case study.
           </p>
           <ProjectStatus catalog={catalog} empty={!projects.length}>
-            No independent project is published.
+            No additional case studies are published.
           </ProjectStatus>
           {cms && (
             <details key={cms._id} id={projectFragment(cms)}>
