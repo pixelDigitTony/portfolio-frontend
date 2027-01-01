@@ -145,6 +145,16 @@ export const resume = {
         ] satisfies StackItem[],
       },
       {
+        label: 'AI-Assisted Coding',
+        icon: 'mdi:robot-outline',
+        items: [
+          { name: 'Grok Build (IDE)', icon: 'mdi:code-braces-box', href: 'https://docs.x.ai/build/overview' },
+          { name: 'Antigravity', icon: 'mdi:orbit', href: 'https://antigravity.google/' },
+          { name: 'Codex', icon: 'simple-icons:openai', href: 'https://chatgpt.com/codex' },
+          { name: 'AI Arena', icon: 'mdi:trophy-outline', href: 'https://arena.ai/' },
+        ] satisfies StackItem[],
+      },
+      {
         label: 'Cross-Platform Apps',
         icon: 'mdi:devices',
         items: [

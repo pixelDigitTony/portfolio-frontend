@@ -255,6 +255,10 @@ export function Expertise() {
               <dt>Data</dt>
               <dd>MongoDB, SQL</dd>
             </div>
+            <div>
+              <dt>AI workflow</dt>
+              <dd>Grok Build (IDE), Antigravity or Codex (by AI Arena index &amp; token availability)</dd>
+            </div>
           </dl>
           <details>
             <summary>
